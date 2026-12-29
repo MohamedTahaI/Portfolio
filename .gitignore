@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design previews, not part of the site
+/previews/
+
+# local working material, not needed to build the site
+/archive/
+/assets/

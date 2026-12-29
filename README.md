@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mohamed Taha · Portfolio
 
-## Getting Started
+**Software Engineer | Front-End Developer**, Cairo, Egypt.
 
-First, run the development server:
+The source of my personal website: my experience, projects and CV on one fast, static page.
+
+![The home page of the portfolio](docs/preview.webp)
+
+## Highlights
+
+- **Static export.** The build is plain HTML, CSS and JavaScript, so it can be hosted anywhere.
+- **3D without a 3D library.** The background is drawn on a 2D canvas, the code chips and cards use CSS 3D transforms, and sections swing into place as you scroll.
+- **Quiet when idle.** The background redraws only while you scroll or move the mouse.
+- **Responsive images.** The hero photo is served in three sizes, up to 4K.
+- **Ready for search and sharing.** Page metadata, Open Graph image, `Person` structured data, sitemap and robots file.
+- **Accessible motion.** Animations are turned off for visitors who ask their system to reduce motion.
+
+## Built with
+
+[Next.js 16](https://nextjs.org) (App Router) · [React 19](https://react.dev) · [TypeScript](https://www.typescriptlang.org) · [Tailwind CSS 4](https://tailwindcss.com)
+
+## Getting started
+
+You need [Node.js](https://nodejs.org) 20.9 or newer.
 
 ```bash
+git clone https://github.com/MohamedTahaI/Portfolio.git
+cd Portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site is then on http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local development server |
+| `npm run build` | Static site in `out/` |
+| `npm run lint` | ESLint checks |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+src/
+  app/          page, layout, global styles, icons and SEO files
+  components/   HeroPhoto, Backdrop, Motion, Tilt, Icon
+  lib/          data.ts (all the content), site.ts (site address)
+public/         photos, project images and the CV
+docs/           the screenshot above
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Editing the content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Everything written on the page (profile, skills, experience, internships and projects) lives in [`src/lib/data.ts`](src/lib/data.ts).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+On Vercel, import the repository and deploy. No settings are needed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+On another host, set the public address before building so links, the sitemap and social previews point to it, then upload `out/` to the root of the domain:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com npm run build
+```
+
+## Contact
+
+- Email: [Mohamed.taha.eb@gmail.com](mailto:Mohamed.taha.eb@gmail.com)
+- LinkedIn: [mohamed-taha](https://www.linkedin.com/in/mohamed-taha-98b73b428/)
+- GitHub: [@MohamedTahaI](https://github.com/MohamedTahaI)
+
+## Credits
+
+- BRT bus photo by Walid777999, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (cropped).
+- Brand icons from [Bootstrap Icons](https://icons.getbootstrap.com) (MIT).
+- Fonts: Plus Jakarta Sans and Space Grotesk (SIL Open Font License).
+
+© 2026 Mohamed Taha Ibrahim. All rights reserved.

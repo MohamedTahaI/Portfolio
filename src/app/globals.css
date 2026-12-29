@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Warm charcoal, off-white and a single amber accent. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: #100f0e;
+  --color-panel: #181715;
+  --color-line: #2e2c28;
+  --color-fg: #edeae3;
+  --color-muted: #a8a49a;
+  --color-accent: #e3a857;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-title), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { scroll-behavior: smooth; background: var(--color-ink); overflow-x: clip; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); }
+
+::selection { background: var(--color-accent); color: var(--color-ink); }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+@layer components {
+  .progress { position: fixed; inset: 0 0 auto; z-index: 50; height: 2px; transform: scaleX(0); transform-origin: left; background: var(--color-accent); }
+
+  .wrap { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; width: 100%; }
+
+  .btn { display: inline-block; border: 1px solid transparent; border-radius: 0.5rem; padding: 0.7rem 1.35rem; font-weight: 600; transition: transform 0.2s, background-color 0.2s, border-color 0.2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--color-accent); color: var(--color-ink); }
+  .btn-ghost { border-color: #47443d; }
+  .btn-ghost:hover { border-color: var(--color-accent); }
+
+  .link { text-decoration: underline; text-decoration-color: #5a564d; text-underline-offset: 0.3em; transition: color 0.2s, text-decoration-color 0.2s; }
+  .link:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+
+  .card { --pad: 1.5rem; overflow: hidden; border: 1px solid var(--color-line); border-radius: 0.75rem; padding: var(--pad); background: var(--color-panel); }
+  .tilt { transition: transform 0.2s ease-out, border-color 0.2s; }
+  .tilt:hover { border-color: #6b624f; }
+  @media (max-width: 40rem) { .card { --pad: 1.15rem; } }
+
+  /* The top of a screenshot, edge to edge, melting into the card below. */
+  .thumb { display: block; width: calc(100% + var(--pad) * 2); max-width: none; height: 10rem; margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0; object-fit: cover; object-position: top; mask-image: linear-gradient(to bottom, #000 35%, transparent); }
+
+  /* photographs keep their subject lower down, so show the bottom and fade later */
+  .thumb-photo { object-position: bottom; mask-image: linear-gradient(to bottom, #000 62%, transparent); }
+
+  .tag { border: 1px solid var(--color-line); border-radius: 0.3rem; padding: 0.15rem 0.55rem; font-size: 0.8rem; color: var(--color-muted); }
+
+  /* Hero photo: it stays still and melts into the page; only the code chips move, each at its own depth. */
+  .stage { position: relative; width: 100%; max-width: 34rem; aspect-ratio: 5 / 6; justify-self: center; container-type: inline-size; perspective: 1000px; perspective-origin: 50% 100%; }
+  @media (min-width: 40rem) { .stage { aspect-ratio: 1; } }
+  .stage-figure { position: absolute; bottom: 0; left: 50%; height: 100%; aspect-ratio: 3 / 5; translate: -50% 0; }
+  .stage-arch, .stage-line, .stage-me { position: absolute; bottom: 0; }
+  .stage-arch, .stage-line { width: 88.9%; mask-image: linear-gradient(#000 45%, transparent 97%); }
+  .stage-arch { left: 4.2%; top: 17.5%; border-radius: 50% 50% 0 0 / 32.3% 32.3% 0 0; background: var(--color-accent); }
+  .stage-line { left: 13.3%; top: 13%; border: 2px solid #4a4438; border-bottom: 0; border-radius: 50% 50% 0 0 / 30.7% 30.7% 0 0; }
+  /* no filter or mask on the photo: its bottom fade is part of the file, so it renders sharp and costs nothing.
+     The file ends below the stage, so that the fade starts under the hand. */
+  .stage-me { left: 6.8%; bottom: -8%; width: 86.3%; height: auto; }
+
+  .chips { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 100%; }
+  .chip { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%) translateZ(var(--z)); border: 1px solid #3d3a33; border-radius: 0.6rem; padding: 0.45em 0.5em; background: #1d1b18; box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.8); color: var(--color-accent); font: 700 1rem/1 ui-monospace, Consolas, monospace; white-space: nowrap; }
+  .chip-tag { --x: 17%; --y: 36.8%; --z: 90px; font-size: 4.55cqw; }
+  .chip-react { --x: 82.7%; --y: 62.8%; --z: 70px; font-size: 4cqw; }
+  .chip-braces { --x: 90.5%; --y: 8.4%; --z: -60px; font-size: 3.9cqw; }
+  .chip-cpp { --x: 15.7%; --y: 78.2%; --z: 40px; font-size: 3.2cqw; }
+}
+
+@keyframes float { 50% { translate: 0 -0.6rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .chip { animation: float 6s ease-in-out infinite; }
+  .chip-react { animation-delay: -3s; }
+  .chip-braces { animation-delay: -2s; }
+  .chip-cpp { animation-delay: -4.5s; }
+}
+.stage.off .chip { animation-play-state: paused; }
+/* Hero entrance. Text is never fully transparent, so it paints immediately. */
+@keyframes enter { from { opacity: 0.01; transform: perspective(800px) translateY(1.5rem) rotateX(-35deg); } }
+
+/* Scroll-in: elements swing up into place in 3D (.pre is added by Motion.tsx). */
+.reveal { transition: opacity 0.7s ease var(--delay, 0ms), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms); transform-origin: 50% 100%; }
+.reveal.pre { opacity: 0; transform: perspective(1000px) translateY(4rem) rotateX(-22deg) scale(0.95); transition: none; }
+ul > .reveal.pre:nth-child(odd) { transform: perspective(1000px) translate(-3rem, 3rem) rotateY(22deg); }
+ul > .reveal.pre:nth-child(even) { transform: perspective(1000px) translate(3rem, 3rem) rotateY(-22deg); }
+ol > .reveal.pre { transform: perspective(1000px) translateX(5rem) rotateY(-28deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: enter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .enter-1 { animation-delay: 80ms; }
+  .enter-2 { animation-delay: 160ms; }
+  .enter-3 { animation-delay: 240ms; }
+  .enter-4 { animation-delay: 320ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transition: none; }
 }
